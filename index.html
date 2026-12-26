@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bakım Defteri — bakım işleri, toplantı notları ve hatırlatmalar</title>
-<meta name="description" content="Bakım-onarım personeli için internetsiz iş takip defteri: arıza ve periyodik bakım işleri, toplantı notları, günlük hatırlatmalar, fotoğraf ve sesli not. Hesap yok, reklam yok; veriler telefonda.">
+<title>Bakım Defteri: arıza ve periyodik bakım takip uygulaması (internetsiz)</title>
+<meta name="description" content="Bakım-onarım personeli için internetsiz arıza ve periyodik bakım takip uygulaması: iş emri, kontrol listesi, vardiya devir notu, hatırlatma. Hesap ve reklam yok.">
+<link rel="canonical" href="https://freshjamz.github.io/bakimdefteri/">
+<link rel="alternate" hreflang="tr" href="https://freshjamz.github.io/bakimdefteri/">
+<link rel="alternate" hreflang="en" href="https://freshjamz.github.io/bakimdefteri/en/">
+<link rel="alternate" hreflang="es" href="https://freshjamz.github.io/bakimdefteri/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://freshjamz.github.io/bakimdefteri/pt/">
+<link rel="alternate" hreflang="ru-RU" href="https://freshjamz.github.io/bakimdefteri/ru/">
+<link rel="alternate" hreflang="ar" href="https://freshjamz.github.io/bakimdefteri/ar/">
+<link rel="alternate" hreflang="hi-IN" href="https://freshjamz.github.io/bakimdefteri/hi/">
+<link rel="alternate" hreflang="ja-JP" href="https://freshjamz.github.io/bakimdefteri/ja/">
+<link rel="alternate" hreflang="x-default" href="https://freshjamz.github.io/bakimdefteri/en/">
+<meta property="og:title" content="Bakım Defteri: arıza ve periyodik bakım takip uygulaması (internetsiz)">
+<meta property="og:description" content="Bakım-onarım personeli için internetsiz arıza ve periyodik bakım takip uygulaması: iş emri, kontrol listesi, vardiya devir notu, hatırlatma. Hesap ve reklam yok.">
+<meta property="og:url" content="https://freshjamz.github.io/bakimdefteri/">
+<meta property="og:image" content="https://freshjamz.github.io/bakimdefteri/img/og-tr.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Bakım Defteri", "alternateName": "Bakım Defteri: Arıza Takibi", "description": "Bakım-onarım personeli için internetsiz arıza ve periyodik bakım takip uygulaması: iş emri, kontrol listesi, vardiya devir notu, hatırlatma. Hesap ve reklam yok.", "operatingSystem": "Android 8.0+", "applicationCategory": "BusinessApplication", "inLanguage": "tr", "url": "https://freshjamz.github.io/bakimdefteri/", "image": "https://freshjamz.github.io/bakimdefteri/img/icon-192.png", "installUrl": "https://play.google.com/store/apps/details?id=io.github.freshjamz.bakimdefteri", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="icon" href="favicon.png?v=2">
 <style>
   /* Renkler uygulama simgesinden: lacivert #1F4E79, turuncu #F2A33A. Dis yazi tipi veya betik yok. */
@@ -84,6 +100,15 @@
     .shot { max-width: 300px; }
     nav a:not(:last-child) { display: none; }
   }
+
+  /* Dil ve sablon sayfalari */
+  .langs { display: flex; flex-wrap: wrap; gap: 6px 16px; flex-basis: 100%; }
+  .langs a { margin: 0 !important; display: inline !important; }
+  .gallery { display: flex; gap: 20px; overflow-x: auto; padding: 8px max(20px, calc((100vw - var(--max)) / 2 + 20px)) 20px; scroll-snap-type: x proximity; }
+  .gallery figure { flex: 0 0 240px; margin: 0; scroll-snap-align: center; }
+  .gallery img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--border); display: block; }
+  .gallery figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); text-align: center; }
+  .gallery:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 </style>
 </head>
 <body>
@@ -95,6 +120,7 @@
     <a href="#neden">Neden</a>
     <a href="#fiyat">Ücretsiz / Pro</a>
     <a href="#sss">SSS</a>
+    <a href="sablonlar/">Ücretsiz şablonlar</a>
   </nav>
 </header>
 
@@ -103,13 +129,13 @@
     <div>
       <h1>Bakım işleriniz, tek bir defterde.</h1>
       <p class="lead">Arızaları, periyodik bakımları ve toplantıda konuşulanları kaydedin. Belirlediğiniz saatlerde günün açık işleri telefonunuza gelsin.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.freshjamz.bakimdefteri">Google Play'den indirin</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.freshjamz.bakimdefteri&amp;hl=tr&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dhome-tr">Google Play'den indirin</a>
       <p class="note">Android için. Temel özellikler ücretsiz; Pro tek seferlik ödeme.</p>
       <ul class="pills" aria-label="Kısaca">
         <li class="warm">İnternetsiz çalışır</li><li>Reklam yok</li><li>Abonelik yok</li><li>Hesap gerekmez</li><li>Veriler telefonda</li>
       </ul>
     </div>
-    <div class="phone"><img src="img/1_bugun.png" alt="Bugün ekranı: en üstte geciken acil kompresör işi, altında bugünkü üç iş ve diğer açık işler." width="540" height="1080"></div>
+    <div class="phone"><img src="img/tr/1.webp" alt="Bugün ekranı: en üstte geciken acil kompresör işi, altında bugünkü üç iş ve diğer açık işler." width="480" height="975"></div>
   </div>
 
   <section class="alt" aria-labelledby="sorun">
@@ -143,6 +169,20 @@
     </div>
   </section>
 
+  <section aria-labelledby="ekranlar">
+    <div class="wrap"><h2 id="ekranlar">Ekranlar</h2></div>
+    <div class="gallery" tabindex="0" role="region" aria-label="Ekranlar">
+      <figure><img src="img/tr/1.webp" alt="Geciken ve bugünkü işler tek bakışta" width="480" height="975" loading="lazy"><figcaption>Geciken ve bugünkü işler tek bakışta</figcaption></figure>
+      <figure><img src="img/tr/2.webp" alt="Kontrol listesi ve ölçüm değerleri" width="480" height="975" loading="lazy"><figcaption>Kontrol listesi ve ölçüm değerleri</figcaption></figure>
+      <figure><img src="img/tr/3.webp" alt="Arıza nedeni ve duruş süresi" width="480" height="975" loading="lazy"><figcaption>Arıza nedeni ve duruş süresi</figcaption></figure>
+      <figure><img src="img/tr/4.webp" alt="Planlı bakımlar takvimde" width="480" height="975" loading="lazy"><figcaption>Planlı bakımlar takvimde</figcaption></figure>
+      <figure><img src="img/tr/5.webp" alt="Vardiya devir notu hazır" width="480" height="975" loading="lazy"><figcaption>Vardiya devir notu hazır</figcaption></figure>
+      <figure><img src="img/tr/6.webp" alt="Toplantı maddelerini işe dönüştür" width="480" height="975" loading="lazy"><figcaption>Toplantı maddelerini işe dönüştür</figcaption></figure>
+      <figure><img src="img/tr/7.webp" alt="Makine bazında bakım geçmişi (Pro)" width="480" height="975" loading="lazy"><figcaption>Makine bazında bakım geçmişi (Pro)</figcaption></figure>
+      <figure><img src="img/tr/8.webp" alt="Arıza ve duruş analizi (Pro)" width="480" height="975" loading="lazy"><figcaption>Arıza ve duruş analizi (Pro)</figcaption></figure>
+    </div>
+  </section>
+
   <section id="ozellikler" class="alt" aria-labelledby="ozellikler-h">
     <div class="wrap">
       <h2 id="ozellikler-h">Sahada işe yarayan özellikler</h2>
@@ -157,7 +197,7 @@
             <li>Yapıldığı güne göre: 5 Aralık'ta yapıldı → 5 Ocak</li>
           </ul>
         </div>
-        <div class="shot"><img src="img/2_is_duzenle.png" alt="İş düzenleme ekranı: başlık, ekipman, iş emri no, öncelik, hedef tarih ve her 3 ayda bir periyodik bakım ayarı." width="540" height="1080" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/is_duzenle.webp" alt="İş düzenleme ekranı: başlık, ekipman, iş emri no, öncelik, iş türü ve hedef tarih." width="480" height="975" loading="lazy"></div>
       </div>
 
       <div class="feature flip">
@@ -166,7 +206,7 @@
           <h3>Başlık, katılımcılar, maddeler; fotoğraf ve ses de</h3>
           <p>Toplantının başlığını, tarihini ve katılımcılarını yazın; konuşulanları alt alta ekleyin. Sahada çektiğiniz fotoğrafı veya ses kaydını da nota iliştirin.</p>
         </div>
-        <div class="shot"><img src="img/4a_not_ust.png" alt="Toplantı notu: başlık, tarih, katılımcılar, maddeler; altında konuşarak yaz, fotoğraf çek, galeriden ve ses kaydet düğmeleri." width="540" height="1080" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/not_ust.webp" alt="Toplantı notu: başlık, tarih, katılımcılar, maddeler; altında konuşarak yaz, fotoğraf çek, galeriden ve ses kaydet düğmeleri." width="480" height="975" loading="lazy"></div>
       </div>
 
       <div class="feature">
@@ -175,7 +215,7 @@
           <h3>Konuşulan madde, tek dokunuşla iş olsun</h3>
           <p>Takip edilecek maddede "İşe dönüştür"e dokunun; madde iş listesine eklenir ve hatırlatmalara girer. Dönüştürülen maddeler notta "✓ İş oluşturuldu" olarak işaretli kalır, işin başlığını sonradan değiştirseniz bile.</p>
         </div>
-        <div class="shot"><img src="img/4_not_detay.png" alt="Not maddeleri: kompresör maddesi İş oluşturuldu olarak işaretli, diğerlerinde İşe dönüştür düğmesi." width="540" height="1080" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/6.webp" alt="Not maddeleri: kompresör maddesi İş oluşturuldu olarak işaretli, diğerlerinde İşe dönüştür düğmesi." width="480" height="975" loading="lazy"></div>
       </div>
 
       <div class="feature flip">
@@ -184,7 +224,7 @@
           <h3>"kompresor" yazın, "Kompresör"ü bulsun</h3>
           <p>İşlerde, ekipman adlarında ve toplantı notlarında arayın. Türkçe karakterleri yazmasanız da bulur. Açık işler, bitenler veya yalnızca notlar arasında süzebilirsiniz.</p>
         </div>
-        <div class="shot"><img src="img/5_arama.png" alt="Arama ekranı: kompresör araması iki iş ve bir toplantı notu buluyor." width="540" height="1080" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/arama.webp" alt="Arama ekranı: kompresör araması altı iş buluyor." width="480" height="975" loading="lazy"></div>
       </div>
 
       <div class="grid3">
@@ -193,7 +233,7 @@
         <div class="card"><h3>Ses kaydı</h3><p>Sesli not alın. <span class="pro">PRO</span> ile kaydı başlatıp telefonu kilitleyebilirsiniz.</p></div>
         <div class="card"><h3>Hatırlatma saatleri</h3><p>Sabah, öğle, akşam: günün açık işleri bildirimle gelir. Telefon yeniden başlasa da kurulu kalır.</p></div>
         <div class="card"><h3>Yedek dosyası</h3><p>İşler, notlar, fotoğraflar ve sesler tek .zip dosyasında. Yeni telefona taşıyın. Her zaman ücretsiz.</p></div>
-        <div class="card"><h3>Widget <span class="pro">PRO</span></h3><p>Uygulamayı açmadan günün açık işlerini ana ekranda görün.</p></div>
+        <div class="card"><h3>Widget</h3><p>Uygulamayı açmadan günün açık işlerini ana ekranda görün.</p></div>
         <div class="card"><h3>Kontrol listesi ve ölçüm</h3><p>İşe madde ekleyin, ölçüm değerini yazın; bir önceki ölçüm yanında görünür. İş kapanınca hepsi kapanış notuna yazılır.</p></div>
         <div class="card"><h3>Parça takibi</h3><p>Kullanılan parçaları adet, litre, kg ya da metre olarak kaydedin. Parça beklerken geçen süre onarım süresinden düşülür.</p></div>
         <div class="card"><h3>Takvim ve devir notu</h3><p>Ay takviminde geciken, planlı ve biten işler. Vardiya sonunda biten, açık ve bekleyen işler tek metinde; tek dokunuşla paylaşın.</p></div>
@@ -213,7 +253,7 @@
           <h3>Ay sonu raporu tek dokunuşla: PDF ve Excel</h3>
           <p>Bu ay, geçen ay, son 3 ay ya da tümü: biten işler kapanış notlarıyla, açık işler ve gecikenler. PDF'i şefe, denetime ya da e-postaya gönderin; Excel dosyası Türkçe Excel'de doğrudan açılır.</p>
         </div>
-        <div class="shot"><img src="img/8_rapor_pdf.png" alt="Örnek PDF bakım raporu: tamamlanan 3 iş kapanış notlarıyla, 6 açık iş, 1 geciken." width="700" height="991" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/rapor.webp" alt="Örnek PDF bakım raporu: tamamlanan 8 iş, 8 açık iş, 1 geciken." width="700" height="991" loading="lazy"></div>
       </div>
 
       <div class="feature flip">
@@ -222,7 +262,7 @@
           <h3>"Bu kompresöre daha önce ne yapıldı?"</h3>
           <p>Bir makineye ait tüm işler tek ekranda: önce açık olanlar, sonra bitenler kapanış notlarıyla. Arızanın tekrar edip etmediğini bir bakışta görün. "KOMPRESÖR K-3" ile "Kompresör k-3" aynı ekipman sayılır.</p>
         </div>
-        <div class="shot"><img src="img/7_ekipman.png" alt="Ekipman geçmişi: Hat 2 Kompresör K-3, 1 açık iş ve kapanış notlarıyla 2 biten iş." width="540" height="1080" loading="lazy"></div>
+        <div class="shot"><img src="img/tr/7.webp" alt="Ekipman geçmişi: Hat 2 Kompresör K-3, sayaç, duruş süresi, bakım planı ve makinede yapılan işler." width="480" height="975" loading="lazy"></div>
       </div>
 
       <div class="grid3">
@@ -255,7 +295,7 @@
             <tr><th scope="row">PDF / Excel rapor</th><td class="no">—</td><td class="yes">Var</td></tr>
             <tr><th scope="row">Ekipman geçmişi</th><td class="no">—</td><td class="yes">Var</td></tr>
             <tr><th scope="row">Otomatik günlük yedek</th><td class="no">—</td><td class="yes">Var</td></tr>
-            <tr><th scope="row">Widget</th><td class="no">—</td><td class="yes">Var</td></tr>
+            <tr><th scope="row">Widget</th><td class="yes">Var</td><td class="yes">Var</td></tr>
             <tr><th scope="row">Sayaca göre bakım, duruş ve arıza analizi</th><td class="no">—</td><td class="yes">Var</td></tr>
             <tr><th scope="row">Yapay zekayla toplantı özeti</th><td class="no">—</td><td class="yes">Var</td></tr>
           </tbody>
@@ -297,6 +337,7 @@
       <details><summary>Telefonumu değiştirirsem ne olur?</summary><p>Ayarlar › Yedek dosyası oluştur ile tek bir .zip dosyası alın. Yeni telefonda Ayarlar › Yedekten geri yükle ile her şey (fotoğraf ve sesler dahil) geri gelir.</p></details>
       <details><summary>Hatırlatmalar gelmiyor, ne yapmalıyım?</summary><p>Ayarlar ekranındaki "İzinler ve pil" bölümüne bakın: bildirim izni, tam zamanlı alarm izni ve pil kısıtlaması orada tek tek gösterilir. Bazı telefonlarda (ör. Huawei) uygulamayı pil ayarlarında "elle yönet" konumuna almak gerekir.</p></details>
       <details><summary>Ekipteki herkes aynı listeyi görebilir mi?</summary><p>Şimdilik hayır. Bakım Defteri kişisel bir defterdir; ortak kullanım ve bulut eşitleme yok.</p></details>
+      <details><summary>Uygulama hangi dillerde?</summary><p>Türkçe, İngilizce, Portekizce, İspanyolca, Rusça, Arapça, Hintçe ve Japonca. Telefonun dilini izler.</p></details>
       <details><summary>iPhone sürümü var mı?</summary><p>Şimdilik yalnızca Android.</p></details>
     </div>
   </section>
@@ -305,15 +346,16 @@
     <div class="wrap">
       <h2 id="cta-h">Vardiya başında açın, vardiya sonunda kapatın.</h2>
       <p class="lead">İşler, notlar ve hatırlatmalar, cebinizde.</p>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.freshjamz.bakimdefteri">Google Play'den indirin</a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.freshjamz.bakimdefteri&amp;hl=tr&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dhome-tr">Google Play'den indirin</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <nav class="langs" aria-label="Dil"><a href="./" lang="tr" hreflang="tr">Türkçe</a> <a href="en/" lang="en" hreflang="en">English</a> <a href="es/" lang="es-419" hreflang="es-419">Español</a> <a href="pt/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="ru/" lang="ru-RU" hreflang="ru-RU">Русский</a> <a href="ar/" lang="ar" hreflang="ar">العربية</a> <a href="hi/" lang="hi-IN" hreflang="hi-IN">हिन्दी</a> <a href="ja/" lang="ja-JP" hreflang="ja-JP">日本語</a></nav>
     <span>© 2026 Bakım Defteri</span>
-    <span><a href="gizlilik.html">Gizlilik politikası</a></span>
+    <span><a href="sablonlar/">Ücretsiz bakım şablonları</a> · <a href="gizlilik.html">Gizlilik politikası</a></span>
   </div>
 </footer>
 </body>
